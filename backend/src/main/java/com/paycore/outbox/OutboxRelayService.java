@@ -4,6 +4,7 @@ import com.paycore.ledger.domain.OutboxEvent;
 import com.paycore.ledger.domain.OutboxStatus;
 import com.paycore.ledger.repository.OutboxEventRepository;
 import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.Gauge;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,11 +41,15 @@ public class OutboxRelayService {
         this.outboxEventRepository = outboxEventRepository;
         this.kafkaTemplate = kafkaTemplate;
         this.properties = properties;
-        this.publishedCounter = Counter.builder("paycore.outbox.published")
+        this.publishedCounter = Counter.builder("paycore.outbox.published.total")
                 .description("Total outbox events successfully published to Kafka/Redpanda")
                 .register(meterRegistry);
         this.errorCounter = Counter.builder("paycore.outbox.errors")
                 .description("Total outbox event publish failures")
+                .register(meterRegistry);
+        Gauge.builder("paycore.outbox.pending.gauge", outboxEventRepository,
+                        repo -> repo.countByStatus(OutboxStatus.PENDING))
+                .description("Current number of pending outbox events awaiting relay")
                 .register(meterRegistry);
     }
 

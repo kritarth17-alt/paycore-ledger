@@ -17,6 +17,7 @@ import java.util.UUID;
 public class SlidingWindowRateLimiter {
 
     public static final String REDIS_ERRORS_METRIC = "paycore.ratelimit.redis.errors";
+    public static final String BLOCKED_METRIC = "paycore.ratelimit.blocked";
     private static final String KEY_PREFIX = "paycore:ratelimit:";
 
     private static final Logger log = LoggerFactory.getLogger(SlidingWindowRateLimiter.class);
@@ -25,6 +26,7 @@ public class SlidingWindowRateLimiter {
     private final RedisScript<List> rateLimitScript;
     private final RateLimitProperties properties;
     private final Counter redisErrorCounter;
+    private final Counter blockedCounter;
 
     public SlidingWindowRateLimiter(
             StringRedisTemplate redisTemplate,
@@ -37,6 +39,9 @@ public class SlidingWindowRateLimiter {
         this.properties = properties;
         this.redisErrorCounter = Counter.builder(REDIS_ERRORS_METRIC)
                 .description("Number of Redis errors encountered by the rate limiter (fail-open events)")
+                .register(meterRegistry);
+        this.blockedCounter = Counter.builder(BLOCKED_METRIC)
+                .description("Number of requests blocked with HTTP 429 by the rate limiter")
                 .register(meterRegistry);
     }
 
@@ -71,6 +76,9 @@ public class SlidingWindowRateLimiter {
             boolean allowed = toLong(result.get(0)) == 1L;
             long remaining = Math.max(0L, toLong(result.get(1)));
             long retryAfterSeconds = Math.max(0L, toLong(result.get(2)));
+            if (!allowed) {
+                blockedCounter.increment();
+            }
             return new RateLimitDecision(allowed, limit, remaining, retryAfterSeconds);
         } catch (Exception ex) {
             log.warn("Redis unavailable during rate limit check for client '{}'; failing open: {}", clientId, ex.getMessage());
