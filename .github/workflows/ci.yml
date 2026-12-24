@@ -23,8 +23,12 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+          cache-dependency-path: backend/pom.xml
       - name: Run Maven Test Suite (Flyway, Concurrency Proofs, Outbox)
-        run: ./mvnw -B clean test
+        run: |
+          sed -i 's/\r$//' mvnw
+          chmod +x mvnw
+          ./mvnw -B clean test
 
   frontend:
     name: Frontend (Next.js Production Build)
