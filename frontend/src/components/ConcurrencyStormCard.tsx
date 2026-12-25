@@ -127,13 +127,13 @@ export function ConcurrencyStormCard({ accounts, onStormComplete }: ConcurrencyS
   }
 
   return (
-    <div className="flex flex-col rounded-lg border border-zinc-800 bg-zinc-900/50 p-5">
-      <div className="border-b border-zinc-800 pb-3.5">
-        <h2 className="text-sm font-semibold text-white">
+    <div className="flex flex-col rounded-md border border-[#222730] bg-[#111419] p-5">
+      <div className="border-b border-[#222730] pb-3.5">
+        <h2 className="text-sm font-semibold tracking-tight text-white">
           Concurrency Storm
         </h2>
-        <p className="mt-1 text-xs text-zinc-400">
-          Sends 50 parallel requests via <code className="font-mono text-zinc-300">Promise.allSettled</code> and checks total balance conservation.
+        <p className="mt-1 text-xs text-gray-400">
+          Sends 50 parallel requests via <code className="font-mono text-gray-200">Promise.allSettled</code> and checks total balance conservation.
         </p>
       </div>
 

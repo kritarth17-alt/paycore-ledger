@@ -9,7 +9,7 @@ function ServiceStatus({ label, state }: { label: string; state: ServiceState })
       ? "border-emerald-500/30 bg-emerald-950/40 text-emerald-300"
       : state === "DOWN"
       ? "border-rose-500/40 bg-rose-950/40 text-rose-300"
-      : "border-zinc-700 bg-zinc-900 text-zinc-300";
+      : "border-[#222730] bg-[#111419] text-gray-300";
 
   const dot =
     state === "UP"
@@ -29,13 +29,13 @@ function ServiceStatus({ label, state }: { label: string; state: ServiceState })
 
 export function HeaderBar({ health }: { health: HealthViewState }) {
   return (
-    <header className="sticky top-0 z-20 border-b border-zinc-800 bg-zinc-950">
+    <header className="sticky top-0 z-20 border-b border-[#222730] bg-[#0b0d10]">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <div className="flex items-baseline gap-3">
           <h1 className="text-base font-semibold tracking-tight text-white sm:text-lg">
             PayCore
           </h1>
-          <span className="text-xs text-zinc-400">
+          <span className="text-xs text-gray-400">
             Payment Ledger &amp; Outbox Engine
           </span>
         </div>
@@ -45,13 +45,13 @@ export function HeaderBar({ health }: { health: HealthViewState }) {
           <ServiceStatus label="Postgres" state={health.postgres} />
           <ServiceStatus label="Redis" state={health.redis} />
 
-          <div className="mx-1 hidden h-4 w-px bg-zinc-800 sm:block" aria-hidden="true" />
+          <div className="mx-1 hidden h-4 w-px bg-[#222730] sm:block" aria-hidden="true" />
 
           <a
             href={REDPANDA_CONSOLE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[34px] items-center rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500"
+            className="inline-flex min-h-[34px] items-center rounded border border-[#2e3542] bg-[#111419] px-3 py-1.5 text-xs font-medium text-gray-200 transition-colors hover:border-gray-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500"
           >
             Redpanda Console
           </a>
@@ -59,7 +59,7 @@ export function HeaderBar({ health }: { health: HealthViewState }) {
             href={GRAFANA_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[34px] items-center rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500"
+            className="inline-flex min-h-[34px] items-center rounded border border-[#2e3542] bg-[#111419] px-3 py-1.5 text-xs font-medium text-gray-200 transition-colors hover:border-gray-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500"
           >
             Grafana
           </a>

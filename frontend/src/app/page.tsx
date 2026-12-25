@@ -100,7 +100,7 @@ export default function HomePage() {
   );
 
   return (
-    <div className="min-h-screen bg-zinc-950">
+    <div className="min-h-screen bg-[#0b0d10]">
       <HeaderBar health={health} />
 
       <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
@@ -119,7 +119,7 @@ export default function HomePage() {
 
         <LiveFeedsSection transfers={transfers} outbox={outbox} />
 
-        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 pt-4 text-xs text-zinc-400">
+        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[#222730] pt-4 text-xs text-gray-400">
           <span className="font-mono">
             Polling: health 5s, ledger &amp; outbox 2s
           </span>

@@ -9,10 +9,15 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["Figtree", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
       colors: {
-        obsidian: "#07090f",
-        surface: "#0d121d",
-        panel: "#121926",
+        canvas: "#0b0d10",
+        surface: "#111419",
+        well: "#080a0c",
+        hairline: "#222730",
       },
     },
   },
