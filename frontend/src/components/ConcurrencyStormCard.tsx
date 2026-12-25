@@ -11,15 +11,6 @@ interface ConcurrencyStormCardProps {
 
 const STORM_COUNT = 50;
 
-function StatTile({ label, value, tone }: { label: string; value: string | number; tone: string }) {
-  return (
-    <div className="rounded-xl border border-slate-800/90 bg-slate-950/90 p-3">
-      <p className="text-[10px] font-medium uppercase tracking-wider text-slate-500">{label}</p>
-      <p className={`mt-1 font-mono text-lg font-bold tabular-nums ${tone}`}>{value}</p>
-    </div>
-  );
-}
-
 export function ConcurrencyStormCard({ accounts, onStormComplete }: ConcurrencyStormCardProps) {
   const [runningMode, setRunningMode] = useState<"random" | "duplicate" | null>(null);
   const [summary, setSummary] = useState<StormResultSummary | null>(null);
@@ -27,7 +18,7 @@ export function ConcurrencyStormCard({ accounts, onStormComplete }: ConcurrencyS
 
   async function runStorm(mode: "random" | "duplicate") {
     if (accounts.length < 2) {
-      setError("At least 2 accounts are required to run a storm.");
+      setError("At least 2 accounts are required to run a concurrency test.");
       return;
     }
 
@@ -67,7 +58,7 @@ export function ConcurrencyStormCard({ accounts, onStormComplete }: ConcurrencyS
           toAccountId: beforeAccounts[toIdx].id,
           amountMinor,
           currency: "INR",
-          description: `Storm random #${idx + 1}`,
+          description: `Concurrent transfer #${idx + 1}`,
         };
         return postTransfer(key, payload, "Random Storm");
       });
@@ -136,20 +127,13 @@ export function ConcurrencyStormCard({ accounts, onStormComplete }: ConcurrencyS
   }
 
   return (
-    <div className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-xl sm:p-6">
-      <div className="border-b border-slate-800/80 pb-4">
-        <span className="text-[10px] font-semibold uppercase tracking-widest text-amber-400">
-          Card B · Stress &amp; Race Condition Proof
-        </span>
-        <h2 className="mt-0.5 text-base font-bold text-white">
-          Live Concurrency Storm Simulator
+    <div className="flex flex-col rounded-lg border border-zinc-800 bg-zinc-900/50 p-5">
+      <div className="border-b border-zinc-800 pb-3.5">
+        <h2 className="text-sm font-semibold text-white">
+          Concurrency Storm
         </h2>
-        <p className="mt-1 text-xs text-slate-400">
-          Fires 50 parallel HTTP requests directly from your browser via{" "}
-          <code className="rounded bg-slate-950 px-1 py-0.5 font-mono text-[11px] text-slate-300">
-            Promise.allSettled
-          </code>{" "}
-          and checks total system balance conservation.
+        <p className="mt-1 text-xs text-zinc-400">
+          Sends 50 parallel requests via <code className="font-mono text-zinc-300">Promise.allSettled</code> and checks total balance conservation.
         </p>
       </div>
 
@@ -158,13 +142,13 @@ export function ConcurrencyStormCard({ accounts, onStormComplete }: ConcurrencyS
           type="button"
           onClick={() => void runStorm("random")}
           disabled={runningMode !== null || accounts.length < 2}
-          className="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3 text-left transition hover:bg-emerald-500/25 disabled:opacity-50"
+          className="min-h-[56px] rounded border border-zinc-700 bg-zinc-950 px-4 py-3 text-left transition-colors hover:border-emerald-500/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 disabled:opacity-50"
         >
-          <p className="text-xs font-bold text-emerald-300">
-            {runningMode === "random" ? "Firing 50 Transfers..." : "Fire 50 Concurrent Transfers"}
+          <p className="text-xs font-semibold text-white">
+            {runningMode === "random" ? "Sending 50 transfers..." : "Fire 50 Concurrent Transfers"}
           </p>
-          <p className="mt-0.5 text-[11px] text-emerald-200/70">
-            Random accounts · unique keys · ascending UUID locks
+          <p className="mt-0.5 text-[11px] text-zinc-400">
+            Random accounts, unique keys
           </p>
         </button>
 
@@ -172,77 +156,84 @@ export function ConcurrencyStormCard({ accounts, onStormComplete }: ConcurrencyS
           type="button"
           onClick={() => void runStorm("duplicate")}
           disabled={runningMode !== null || accounts.length < 2}
-          className="rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-3 text-left transition hover:bg-amber-500/25 disabled:opacity-50"
+          className="min-h-[56px] rounded border border-zinc-700 bg-zinc-950 px-4 py-3 text-left transition-colors hover:border-amber-500/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 disabled:opacity-50"
         >
-          <p className="text-xs font-bold text-amber-300">
-            {runningMode === "duplicate" ? "Firing 50 Retries..." : "Fire 50 Duplicate Retries (Same Key)"}
+          <p className="text-xs font-semibold text-white">
+            {runningMode === "duplicate" ? "Sending 50 retries..." : "Fire 50 Duplicate Retries (Same Key)"}
           </p>
-          <p className="mt-0.5 text-[11px] text-amber-200/70">
-            50x identical key · proves zero double-spend race
+          <p className="mt-0.5 text-[11px] text-zinc-400">
+            Identical key, single-debit check
           </p>
         </button>
       </div>
 
       {error && (
-        <div className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+        <p role="alert" className="mt-3 rounded border border-rose-500/40 bg-rose-950/40 px-3 py-2 text-xs text-rose-200">
           {error}
-        </div>
+        </p>
       )}
 
       {summary ? (
         <div className="mt-4 flex-1 space-y-3">
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-            <StatTile label="Total Fired" value={summary.totalFired} tone="text-white" />
-            <StatTile label="200 OK" value={summary.ok200} tone="text-emerald-400" />
-            <StatTile label="409 Conflict" value={summary.conflict409} tone="text-amber-300" />
-            <StatTile label="422 Rejected" value={summary.unprocessable422} tone="text-slate-300" />
-            <StatTile label="429 Rate Ltd" value={summary.rateLimited429} tone="text-amber-400" />
-            <StatTile
-              label="500 Errors"
-              value={summary.serverErrors500}
-              tone={summary.serverErrors500 === 0 ? "text-emerald-400" : "text-rose-400"}
-            />
+          <div className="grid grid-cols-3 divide-x divide-y divide-zinc-800 rounded border border-zinc-800 bg-zinc-950 sm:grid-cols-6 sm:divide-y-0">
+            <div className="p-3">
+              <p className="text-[11px] text-zinc-400">Fired</p>
+              <p className="mt-1 font-mono text-base font-semibold text-white tabular-nums">{summary.totalFired}</p>
+            </div>
+            <div className="p-3">
+              <p className="text-[11px] text-zinc-400">200 OK</p>
+              <p className="mt-1 font-mono text-base font-semibold text-emerald-300 tabular-nums">{summary.ok200}</p>
+            </div>
+            <div className="p-3">
+              <p className="text-[11px] text-zinc-400">409</p>
+              <p className="mt-1 font-mono text-base font-semibold text-amber-300 tabular-nums">{summary.conflict409}</p>
+            </div>
+            <div className="p-3">
+              <p className="text-[11px] text-zinc-400">422</p>
+              <p className="mt-1 font-mono text-base font-semibold text-zinc-300 tabular-nums">{summary.unprocessable422}</p>
+            </div>
+            <div className="p-3">
+              <p className="text-[11px] text-zinc-400">429</p>
+              <p className="mt-1 font-mono text-base font-semibold text-amber-300 tabular-nums">{summary.rateLimited429}</p>
+            </div>
+            <div className="p-3">
+              <p className="text-[11px] text-zinc-400">500</p>
+              <p className={`mt-1 font-mono text-base font-semibold tabular-nums ${summary.serverErrors500 === 0 ? "text-emerald-300" : "text-rose-300"}`}>
+                {summary.serverErrors500}
+              </p>
+            </div>
           </div>
 
           <div
-            className={`rounded-xl border p-3.5 ${
+            className={`rounded border p-3.5 ${
               summary.conserved
-                ? "border-emerald-500/35 bg-emerald-500/10"
-                : "border-rose-500/40 bg-rose-500/10"
+                ? "border-emerald-500/35 bg-emerald-950/30"
+                : "border-rose-500/40 bg-rose-950/30"
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span
-                className={`text-xs font-bold ${
-                  summary.conserved ? "text-emerald-300" : "text-rose-300"
-                }`}
-              >
-                {summary.conserved ? "Total Balance Conserved ✓" : "Balance Mismatch Detected!"}
+              <span className={`text-xs font-semibold ${summary.conserved ? "text-emerald-300" : "text-rose-300"}`}>
+                {summary.conserved ? "Total Balance Conserved" : "Balance Mismatch"}
               </span>
-              <span className="font-mono text-xs text-slate-300 tabular-nums">
-                Elapsed: {summary.elapsedMs} ms
+              <span className="font-mono text-xs text-zinc-300 tabular-nums">
+                {summary.elapsedMs} ms
               </span>
             </div>
-            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-400 tabular-nums">
-              <span>
-                Before: {formatInr(summary.balanceBeforeMinor)} ({formatMinorUnits(summary.balanceBeforeMinor)})
-              </span>
-              <span>
-                After: {formatInr(summary.balanceAfterMinor)} ({formatMinorUnits(summary.balanceAfterMinor)})
-              </span>
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-zinc-300 tabular-nums">
+              <span>Before: {formatInr(summary.balanceBeforeMinor)} ({formatMinorUnits(summary.balanceBeforeMinor)})</span>
+              <span>After: {formatInr(summary.balanceAfterMinor)} ({formatMinorUnits(summary.balanceAfterMinor)})</span>
             </div>
             {summary.mode === "duplicate" && (
-              <p className="mt-1.5 font-mono text-[11px] text-emerald-300/90">
-                Unique transactionId count: {summary.uniqueTxIds}{" "}
-                {summary.uniqueTxIds === 1 ? "(strictly single debit ✓)" : ""}
-                {summary.otherErrors > 0 ? ` · Network/other errors: ${summary.otherErrors}` : ""}
+              <p className="mt-1.5 font-mono text-[11px] text-zinc-300">
+                Unique transactionId count: {summary.uniqueTxIds}
+                {summary.otherErrors > 0 ? `, other errors: ${summary.otherErrors}` : ""}
               </p>
             )}
           </div>
         </div>
       ) : (
-        <div className="mt-4 flex flex-1 items-center justify-center rounded-xl border border-dashed border-slate-800 bg-slate-950/50 p-8 text-center text-xs text-slate-500">
-          Launch either storm above to inspect live lock contention, HTTP status distribution, and balance conservation.
+        <div className="mt-4 flex flex-1 items-center justify-center rounded border border-dashed border-zinc-800 bg-zinc-950/60 p-8 text-center text-xs text-zinc-400">
+          Run either concurrency test above to view status counts and balance conservation.
         </div>
       )}
     </div>

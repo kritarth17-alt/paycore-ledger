@@ -33,7 +33,7 @@ export function shortId(id: string): string {
 }
 
 export function formatTime(iso: string | null): string {
-  if (!iso) return "—";
+  if (!iso) return "N/A";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
   return date.toLocaleTimeString("en-IN", {

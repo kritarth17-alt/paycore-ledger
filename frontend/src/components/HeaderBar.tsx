@@ -3,90 +3,67 @@
 import { GRAFANA_URL, REDPANDA_CONSOLE_URL } from "@/lib/api";
 import type { HealthViewState, ServiceState } from "@/lib/types";
 
-function HealthPill({ label, state }: { label: string; state: ServiceState }) {
-  const palette =
+function ServiceStatus({ label, state }: { label: string; state: ServiceState }) {
+  const tone =
     state === "UP"
-      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+      ? "border-emerald-500/30 bg-emerald-950/40 text-emerald-300"
       : state === "DOWN"
-      ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
-      : "border-slate-700 bg-slate-900 text-slate-400";
+      ? "border-rose-500/40 bg-rose-950/40 text-rose-300"
+      : "border-zinc-700 bg-zinc-900 text-zinc-300";
 
   const dot =
     state === "UP"
-      ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
+      ? "bg-emerald-400"
       : state === "DOWN"
-      ? "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)]"
-      : "bg-amber-400 animate-pulse";
+      ? "bg-rose-500"
+      : "bg-amber-400";
 
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${palette}`}>
-      <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
+    <span className={`inline-flex items-center gap-2 rounded border px-2.5 py-1 text-xs font-medium ${tone}`}>
+      <span className={`h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden="true" />
       <span>{label}</span>
-      <span className="font-mono text-[10px] opacity-80">{state}</span>
+      <span className="font-mono text-[11px]">{state}</span>
     </span>
-  );
-}
-
-function ExternalIcon() {
-  return (
-    <svg className="h-3.5 w-3.5 opacity-75" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <path d="M11 4h5v5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M16 4l-7 7" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M14 11v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }
 
 export function HeaderBar({ health }: { health: HealthViewState }) {
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
-        <div className="flex items-center gap-3.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 shadow-inner">
-            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" strokeLinejoin="round" />
-              <path d="M8 12h8M12 8v8" strokeLinecap="round" />
-            </svg>
-          </div>
-          <div>
-            <h1 className="text-lg font-bold tracking-tight text-white sm:text-xl">
-              PayCore{" "}
-              <span className="font-normal text-slate-400">
-                — Idempotent Payment Ledger &amp; Outbox Engine
-              </span>
-            </h1>
-            <p className="text-xs text-slate-500">
-              Live Viva Control Plane · PostgreSQL ACID · Redis Lua · Redpanda Kafka
-            </p>
-          </div>
+    <header className="sticky top-0 z-20 border-b border-zinc-800 bg-zinc-950">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <div className="flex items-baseline gap-3">
+          <h1 className="text-base font-semibold tracking-tight text-white sm:text-lg">
+            PayCore
+          </h1>
+          <span className="text-xs text-zinc-400">
+            Payment Ledger &amp; Outbox Engine
+          </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <HealthPill label="Backend" state={health.backend} />
-          <HealthPill label="PostgreSQL" state={health.postgres} />
-          <HealthPill label="Redis" state={health.redis} />
+        <nav aria-label="System status and external tools" className="flex flex-wrap items-center gap-2">
+          <ServiceStatus label="API" state={health.backend} />
+          <ServiceStatus label="Postgres" state={health.postgres} />
+          <ServiceStatus label="Redis" state={health.redis} />
 
-          <div className="mx-1 hidden h-5 w-px bg-slate-800 sm:block" />
+          <div className="mx-1 hidden h-4 w-px bg-zinc-800 sm:block" aria-hidden="true" />
 
           <a
             href={REDPANDA_CONSOLE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-amber-500/50 hover:text-amber-300"
+            className="inline-flex min-h-[34px] items-center rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500"
           >
             Redpanda Console
-            <ExternalIcon />
           </a>
           <a
             href={GRAFANA_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-emerald-500/50 hover:text-emerald-300"
+            className="inline-flex min-h-[34px] items-center rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500"
           >
-            Grafana Metrics
-            <ExternalIcon />
+            Grafana
           </a>
-        </div>
+        </nav>
       </div>
     </header>
   );

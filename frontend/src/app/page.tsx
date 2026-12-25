@@ -100,12 +100,10 @@ export default function HomePage() {
   );
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-slate-950">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.08),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(56,189,248,0.05),transparent_45%)]" />
-
+    <div className="min-h-screen bg-zinc-950">
       <HeaderBar health={health} />
 
-      <main className="relative mx-auto max-w-7xl space-y-6 px-5 py-6 sm:px-8 sm:py-8">
+      <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
         <AccountsSection
           accounts={accounts}
           totalBalanceMinor={totalBalanceMinor}
@@ -121,12 +119,12 @@ export default function HomePage() {
 
         <LiveFeedsSection transfers={transfers} outbox={outbox} />
 
-        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/70 pt-4 text-[11px] text-slate-500">
+        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 pt-4 text-xs text-zinc-400">
           <span className="font-mono">
-            PayCore Live Viva Dashboard · Polling: health 5s / ledger &amp; outbox 2s
+            Polling: health 5s, ledger &amp; outbox 2s
           </span>
           <span className="font-mono">
-            Conservation checks use integer minor units (BIGINT paise)
+            Balances stored in integer minor units (paise)
           </span>
         </footer>
       </main>

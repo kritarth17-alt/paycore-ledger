@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PayCore — Idempotent Payment Ledger & Outbox Engine",
+  title: "PayCore: Payment Ledger & Outbox Monitor",
   description:
-    "Live Viva Dashboard for double-entry ledger conservation, idempotency replays, Redis sliding-window rate limiting, and Redpanda outbox relay.",
+    "Double-entry payment ledger, idempotency verification, rate limiting, and outbox relay monitor.",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="min-h-screen bg-slate-950 font-sans text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-300">
+      <body className="min-h-screen bg-zinc-950 font-sans text-zinc-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-200">
         {children}
       </body>
     </html>
